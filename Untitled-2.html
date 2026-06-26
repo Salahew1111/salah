@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const correctAnswers = {
+                1: 'C',
+                2: 'B',
+                3: 'B'
+            };
+
+            const answerElements = document.querySelectorAll('ul li');
+
+            answerElements.forEach((answerElement, index) => {
+                answerElement.addEventListener('click', function() {
+                    const questionNumber = Math.floor(index / 4) + 1;
+                    const selectedAnswer = this.textContent.charAt(0);
+
+                    if (selectedAnswer === correctAnswers[questionNumber]) {
+                        alert(`Correct! Question ${questionNumber} answered correctly.`);
+                    } else {
+                        alert(`Incorrect! The correct answer for Question ${questionNumber} is ${correctAnswers[questionNumber]}.`);
+                    }
+                });
+            });
+        });
+    </script>
+    <style>
+        body {
+            background-color: #f0f8ff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 10px 0;
+             background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+           
+        }
+
+        li {
+            margin: 5px 0;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #960101;
+            color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+
+        }
+    </style>
+
+    <head>
+        <title>Ladies And Gentlemen Welcome To Ur Q&A game</title>
+    </head>
+    <body>
+        <h1>U should pick the right answer</h1>
+        <p>Q1: What is the capital of France?</p>
+        <ul>
+            <li>A) Berlin</li>
+            <li>B) Madrid</li>
+            <li>C) Paris</li>
+            <li>D) Rome</li>
+        </ul>
+        <p>Q2: What is the largest planet in our solar system?</p>
+        <ul>    
+            <li>A) Earth</li>
+            <li>B) Jupiter</li>
+            <li>C) Saturn</li>
+            <li>D) Mars</li>
+        </ul>
+        <p>Q3: Who wrote 'Romeo and Juliet'?</p>
+        <ul>
+            <li>A) Charles Dickens</li>
+            <li>B) William Shakespeare</li>
+            <li>C) Jane Austen</li>
+            <li>D) Mark Twain</li>
+        </ul>
+    </body>
+</html>
